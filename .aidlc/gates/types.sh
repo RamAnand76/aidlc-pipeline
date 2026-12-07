@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# Runs the type-check command from project-profile.yaml. Skipped for Flutter (analyze covers it).
+# types gate. Command comes from types_cmd in project-profile.yaml; see ../checks.sh.
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AIDLC_DIR="$(cd "$here/.." && pwd)"; . "$AIDLC_DIR/lib.sh"
-[ "${1:-}" = "ui-mobile" ] && { echo "SKIP types (flutter analyze covers it)"; exit 0; }
-cmd="$(profile types_cmd)"
-[ -z "$cmd" ] && { echo "SKIP types (no types_cmd)"; exit 0; }
-if eval "$cmd" >/tmp/aidlc_types.out 2>&1; then echo "PASS types"; else tail -n 20 /tmp/aidlc_types.out; echo "FAIL types: $cmd"; exit 1; fi
+AIDLC_DIR="$(cd "$here/.." && pwd)"; . "$AIDLC_DIR/lib.sh"; . "$AIDLC_DIR/checks.sh"
+[ "${1:-}" = "ui-mobile" ] && [ -n "$(profile flutter_lint_cmd)" ] && { echo "SKIP types (flutter analyze covers it)"; exit 0; }
+run_check types "${1:-}"

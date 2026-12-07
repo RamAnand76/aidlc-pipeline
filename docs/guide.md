@@ -29,7 +29,7 @@ Status: tested with a mock agent only. Run `bench/` on a real repo before trusti
 
 ## Setup (once, in your project repo root)
 1. Copy everything in this folder into the root of your git repo (keep the dot folders).
-2. Edit `.aidlc/project-profile.yaml` (stack, folders, lint/test commands).
+2. Edit `.aidlc/project-profile.yaml` if the automatic detection of Python, Flutter and JS projects does not fit (folders, lint/test commands).
 3. `bash sync-skills.sh` to copy skills into `.claude/skills` and `.codex/skills`.
 4. Install `jq` and the Claude Code CLI (`claude`). Optional: `gitleaks`.
 5. Read `docs/vendored-skills.md`, then read every skill you keep. Add the optional installs listed there.

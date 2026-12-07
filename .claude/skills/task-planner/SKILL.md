@@ -21,6 +21,7 @@ Name `NN-slug.md` (01, 02, ...). Follow SPEC.template.md exactly. Order: scaffol
 - Acceptance criteria: observable and testable (`POST /orders returns 201 and a row exists`), not vague.
 - `In scope`: concrete paths. `Allowed new dependencies`: name them here; later runs cannot add others.
 - `Depends: 01-scaffold, 03-orders-api` (file names without .md) when a spec needs earlier work.
+- `Module: name` on every spec: group related specs into 2 to 5 modules (e.g. auth, orders). The human reviews after each module, so keep modules independently reviewable and put cheap, high-risk specs first.
 - A screen with a design link: `Type: figma-to-code` and a `Figma:` line.
 - Specs touching auth, payments, migrations or infra: say so in the Pause section so they are flagged for closer review.
 - Maximum specs: the budget `plan_max_specs`. Merge small ones if over.

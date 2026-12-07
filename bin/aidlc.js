@@ -50,7 +50,7 @@ function init(args) {
   if (add.length) fs.appendFileSync(gi, (have && !have.endsWith('\n') ? '\n' : '') + '# aidlc\n' + add.join('\n') + '\n');
   console.log(`aidlc ${pkg.version}: installed into ${target} (${stats.written} files written, ${stats.kept} existing files kept${force ? '' : '; use --force to overwrite'}).`);
   console.log('\nNext steps:');
-  console.log('  1. Edit .aidlc/project-profile.yaml (test, lint and smoke commands for your stack)');
+  console.log('  1. Checks auto-detect Python, Flutter and JS projects; override them in .aidlc/project-profile.yaml');
   console.log('  2. cp REQUIREMENTS.template.md REQUIREMENTS.md   and fill it in');
   console.log('  3. ./build-project.sh REQUIREMENTS.md --agent claude --checkpoint module --max-tokens 300000');
   console.log('\nNew to this? Start with one small task: cp SPEC.template.md SPEC.md, fill it, then ./run-aidlc.sh --spec SPEC.md');

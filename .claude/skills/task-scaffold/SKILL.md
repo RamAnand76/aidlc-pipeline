@@ -6,8 +6,8 @@ description: Use to create a new project or module from the repo's conventions a
 # Scaffold task
 
 ## Steps
-1. Read `.aidlc/project-profile.yaml` for stack, folder layout and banned patterns. Missing or unclear: write QUESTIONS.md.
-2. Use the official generator for the stack (for example `django-admin startproject`, `flutter create`). Do not hand-write what a generator produces.
+1. Read `.aidlc/project-profile.yaml` for stack, folder layout and banned patterns. `stack: auto` means take the stack from the repo, else from SPEC.md. Missing or unclear: write QUESTIONS.md.
+2. Use the official generator for the stack (for example `django-admin startproject`, `flutter create`, `npm create vite`, `create-next-app`). Do not hand-write what a generator produces.
 3. Then reshape to the profile: folder layout, state management, lint rules, formatter, test setup.
 4. Add the smallest working vertical slice: one route or screen, one test, passing.
 5. Add `.gitignore`, `.env.example` (names only, no values), README with run and test commands, and a CI file that runs lint, types and tests.

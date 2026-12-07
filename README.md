@@ -159,7 +159,15 @@ npx github:RamAnand76/aidlc-pipeline init
 
 **Step 2. Tell it how to check your project**
 
-Edit `.aidlc/project-profile.yaml` and set your test, lint, type and smoke commands. The defaults are for a Django and Flutter project.
+Usually there is nothing to do. The checks detect your project from its files:
+
+| Project | Detected by | Checks that run |
+|---|---|---|
+| **Python** (including Django) | `pyproject.toml`, `requirements*.txt`, `setup.py`, `manage.py` | ruff, mypy (if configured), pytest or Django tests, start-up check |
+| **Flutter** | `pubspec.yaml` | `flutter analyze`, `flutter test` |
+| **Node.js, React, Next.js** | `package.json` | your `lint`, `typecheck`, `test` and `build` scripts (npm, pnpm or yarn), TypeScript check |
+
+A check with nothing to run shows `SKIP`. Install your project's own tools and packages first. To use different commands or folders, edit `.aidlc/project-profile.yaml`.
 
 **Step 3. Describe what you want**
 

@@ -1,15 +1,16 @@
 # Flat key: value lines only. The runner and gates read these with grep.
-stack: django+flutter
+# "auto" picks the command from your files (Python, Flutter, Node.js, React, Next.js).
+# Replace it with your own command, or leave the value empty to skip that check.
+stack: auto
+lint_cmd: auto
+types_cmd: auto
+test_cmd: auto
+smoke_cmd: auto
+# Folders checked besides the project root. Missing folders are ignored.
 backend_dir: backend
-web_dir:
+web_dir: web
 mobile_dir: mobile
-lint_cmd: ruff check .
-types_cmd: mypy .
-test_cmd: pytest -q
-flutter_lint_cmd: flutter analyze
-flutter_test_cmd: flutter test
-python: 3.12
+# Used by Flutter tasks only.
 state_management: riverpod
 folder_layout: feature-first
 banned: global singletons, print debugging, bare except, hardcoded colors
-smoke_cmd: python manage.py check

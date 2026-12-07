@@ -52,4 +52,21 @@ reset; bash plan-project.sh --agent mock >/dev/null 2>&1; sed -i 's#^- app.py#- 
 bash queue.sh --agent mock --stack >/dev/null 2>&1
 grep -q "SKIPPED" .aidlc/queue-report.md && { pass=$((pass+1)); echo "ok    dependants of a failed spec are skipped"; } || { fail=$((fail+1)); echo "FAIL  dependants of a failed spec are skipped"; }
 
+# auto-detected checks: fake tools record what would run
+export FAKE="$TMP/fake"; mkdir -p "$FAKE"
+for t in flutter npm ruff pytest; do printf '#!/bin/sh\necho "%s $*" >> "$FAKE/ran"\n' "$t" > "$FAKE/$t"; chmod +x "$FAKE/$t"; done
+auto() { # name wanted-line kind files...
+  local name="$1" want="$2" kind="$3"; shift 3
+  rm -rf "$TMP/p"; mkdir -p "$TMP/p"; cp -r "$SRC/.aidlc" "$TMP/p/"
+  (cd "$TMP/p" && for f in "$@"; do mkdir -p "$(dirname "$f")"; echo '{"scripts":{"lint":"x","test":"x"}}' > "$f"; done && PATH="$FAKE:$PATH" bash ".aidlc/gates/$kind.sh") > "$TMP/out.txt" 2>&1
+  if grep -qxF "$want" "$TMP/out.txt"; then pass=$((pass+1)); echo "ok    $name"; else fail=$((fail+1)); echo "FAIL  $name"; tail -n 5 "$TMP/out.txt"; fi
+}
+auto "python lint detected" "PASS lint (ruff check .)" lint requirements.txt
+auto "python tests detected" "PASS test (pytest -q)" test pyproject.toml test_a.py
+auto "flutter in mobile/ detected" "PASS lint (flutter analyze)" lint mobile/pubspec.yaml
+auto "js tests detected" "PASS test (npm run test)" test package.json
+auto "empty project skips" "SKIP test (nothing detected)" test notes.txt
+printf '#!/bin/sh\nexit 1\n' > "$FAKE/npm"
+auto "failing detected check fails" "FAIL lint: npm run lint (in .)" lint package.json
+
 echo; echo "passed: $pass, failed: $fail"; [ "$fail" -eq 0 ]
