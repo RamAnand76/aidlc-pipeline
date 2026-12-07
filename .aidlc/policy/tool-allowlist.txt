@@ -1,0 +1,8 @@
+# label<TAB>comma list of Claude Code tools. "default" is used when a label has no line.
+# Git write commands are not allowed here. The runner commits after the gates pass.
+default	Read,Edit,Write,Grep,Glob,Bash(git diff:*),Bash(git status:*),Bash(git log:*),Bash(pytest:*),Bash(ruff:*),Bash(mypy:*),Bash(flutter analyze:*),Bash(flutter test:*),Bash(dart analyze:*),Bash(npm test:*),Bash(npm run lint:*)
+docs	Read,Edit,Write,Grep,Glob,Bash(git diff:*),Bash(git status:*)
+deps-upgrade	Read,Edit,Write,Grep,Glob,Bash(git diff:*),Bash(git status:*),Bash(pip install:*),Bash(pip list:*),Bash(npm install:*),Bash(npm outdated:*),Bash(flutter pub get:*),Bash(flutter pub outdated:*),Bash(pytest:*),Bash(flutter test:*),Bash(npm test:*)
+e2e	Read,Edit,Write,Grep,Glob,Bash(git diff:*),Bash(git status:*),Bash(git log:*),Bash(pytest:*),Bash(ruff:*),Bash(mypy:*),Bash(flutter analyze:*),Bash(flutter test:*),Bash(dart analyze:*),Bash(npm test:*),Bash(npm run lint:*),Bash(npx playwright:*),Bash(playwright-cli:*)
+review	Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git status:*)
+planner	Read,Grep,Glob,Write,Edit

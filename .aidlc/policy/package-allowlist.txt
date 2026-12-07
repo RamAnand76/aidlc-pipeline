@@ -1,0 +1,2 @@
+# New dependencies the gates accept. One package name per line, lowercase.
+# Anything not listed here fails dep-guard until you add it after checking it exists.

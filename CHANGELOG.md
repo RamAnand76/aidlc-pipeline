@@ -1,0 +1,11 @@
+# Changelog
+All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
+
+## [0.1.0] - 2026-12-07
+### Added
+- Single-task runner with deterministic gates (scope, secrets, dependencies, lint, types, tests, smoke).
+- Rule-based router and task skills; adapters for Claude Code, Codex and Antigravity.
+- Second-pass AI review, PR description generator, Figma-to-code fetch.
+- Project mode: `plan-project.sh`, `queue.sh`, `build-project.sh` with module checkpoints, token budgets and resume.
+- Autonomy mode: assumptions logged to `ASSUMPTIONS.md`; sensitive areas flagged for closer review.
+- `aidlc` CLI (`init`, `doctor`) and a mock-agent regression suite.

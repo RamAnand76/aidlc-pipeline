@@ -1,0 +1,13 @@
+# One extended regex per line. Matched against SPEC.md text and changed file paths.
+# A match pauses the run and writes PAUSE.md. Re-run with --approved after you review.
+(^|/)auth
+(^|/)payments?
+razorpay|stripe|paypal
+(^|/)migrations?/
+terraform|\.tf$
+(^|/)infra
+Dockerfile|docker-compose
+\.github/workflows
+(^|/)\.env
+^type: *data-migration
+backfill|data migration|data-migration

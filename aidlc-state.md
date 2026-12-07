@@ -1,0 +1,9 @@
+# aidlc-state (keep under 60 lines)
+STATUS: NEW
+STAGE: none
+TYPE:
+TARGET_FILES:
+DECISIONS:
+TEST_RESULT:
+RESULT:
+NEXT:

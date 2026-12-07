@@ -1,0 +1,27 @@
+ui-web	.agents/skills/task-ui-web/SKILL.md
+ui-mobile	.agents/skills/task-ui-mobile/SKILL.md
+review-feedback	.agents/skills/task-review-feedback/SKILL.md,.agents/skills/_later/vendor/superpowers/receiving-code-review/SKILL.md
+contract-sync	.agents/skills/task-contract-sync/SKILL.md
+deps-upgrade	.agents/skills/task-deps-upgrade/SKILL.md
+release-ci	.agents/skills/task-release-ci/SKILL.md
+scaffold	.agents/skills/task-scaffold/SKILL.md
+api	.agents/skills/_later/vendor/wesleyegberto/api-designer/SKILL.md,.agents/skills/_later/vendor/wesleyegberto/django-expert/SKILL.md
+db	.agents/skills/_later/vendor/alirezarezvani/senior-backend/SKILL.md
+e2e	.agents/skills/_later/vendor/playwright/playwright-cli/SKILL.md,.agents/skills/_later/vendor/anthropics/webapp-testing/SKILL.md
+a11y	.agents/skills/_later/vendor/wesleyegberto/wcag-audit-patterns/SKILL.md,.agents/skills/_later/vendor/vercel/web-design-guidelines/SKILL.md
+tests	.agents/skills/_later/vendor/superpowers/test-driven-development/SKILL.md,.agents/skills/_later/vendor/wesleyegberto/python-testing-patterns/SKILL.md
+bugfix	.agents/skills/_later/vendor/superpowers/systematic-debugging/SKILL.md,.agents/skills/_later/vendor/wesleyegberto/debugging-strategies/SKILL.md
+refactor	.agents/skills/_later/vendor/wesleyegberto/refactoring-patterns/SKILL.md
+devops	.agents/skills/_later/vendor/wesleyegberto/github-actions-templates/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/senior-devops/SKILL.md
+docs	.agents/skills/_later/vendor/wesleyegberto/code-documenter/SKILL.md
+ml	.agents/skills/_later/vendor/alirezarezvani/senior-ml-engineer/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/senior-data-scientist/SKILL.md
+security	.agents/skills/_later/vendor/alirezarezvani/senior-security/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/ai-security/SKILL.md
+figma-to-code	.agents/skills/task-figma-to-code/SKILL.md
+data-migration	.agents/skills/task-data-migration/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/migration-architect/SKILL.md
+i18n	.agents/skills/task-i18n/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/i18n-localization/SKILL.md
+observability	.agents/skills/task-observability/SKILL.md,.agents/skills/_later/vendor/wesleyegberto/python-observability/SKILL.md
+perf	.agents/skills/task-perf/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/performance-profiler/SKILL.md
+review	.agents/skills/task-ai-review/SKILL.md
+integration	.agents/skills/task-integration/SKILL.md
+planner	.agents/skills/task-planner/SKILL.md,.agents/skills/_later/vendor/alirezarezvani/senior-architect/SKILL.md
+base

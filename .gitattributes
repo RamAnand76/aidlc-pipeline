@@ -1,0 +1,3 @@
+# bash scripts and hash-pinned vendor files break with CRLF
+* text=auto eol=lf
+.agents/skills/_later/vendor/** -text

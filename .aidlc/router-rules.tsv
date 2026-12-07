@@ -1,0 +1,23 @@
+figma\.com|figma frame|from figma|design handoff	figma-to-code
+backfill|data migration|data-migration|one-off script|migrate data|fix data	data-migration
+i18n|l10n|locali[sz]|translation|rtl	i18n
+logging|observab|tracing|sentry|opentelemetry|monitoring|metrics	observability
+performance|latency|profil|n\+1|slow query|too slow|optimi[sz]e	perf
+e2e|end-to-end|playwright|browser test	e2e
+accessib|wcag|a11y|screen reader	a11y
+flutter|dart|widget|riverpod|\.dart	ui-mobile
+react|next\.?js|tailwind|landing page|css|html	ui-web
+review comment|pr comment|address feedback|requested changes	review-feedback
+openapi|contract|api schema|client sdk	contract-sync
+upgrade|bump|dependency|dependencies|deprecat	deps-upgrade
+release|changelog|version bump|play store|ci pipeline|github actions	release-ci
+scaffold|new project|bootstrap|init project	scaffold
+migration|schema|index|query	db
+bug|fix|crash|error|regression|traceback	bugfix
+refactor|clean up|rename|restructure	refactor
+test|coverage|pytest	tests
+docker|deploy|terraform|kubernetes|helm	devops
+readme|docs|docstring|documentation	docs
+model|training|embedding|rag|llm|prompt	ml
+auth|vulnerab|injection|secret|owasp	security
+endpoint|api|serializer|view|django	api

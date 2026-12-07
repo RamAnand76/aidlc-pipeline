@@ -1,0 +1,15 @@
+# Flat key: value lines only. The runner and gates read these with grep.
+stack: django+flutter
+backend_dir: backend
+web_dir:
+mobile_dir: mobile
+lint_cmd: ruff check .
+types_cmd: mypy .
+test_cmd: pytest -q
+flutter_lint_cmd: flutter analyze
+flutter_test_cmd: flutter test
+python: 3.12
+state_management: riverpod
+folder_layout: feature-first
+banned: global singletons, print debugging, bare except, hardcoded colors
+smoke_cmd: python manage.py check

@@ -1,0 +1,18 @@
+# Flat key: value lines only.
+retries: 2
+small_max_turns: 15
+large_plan_max_turns: 12
+large_build_max_turns: 25
+max_budget_usd: 1.00
+max_diff_lines: 600
+small_model: sonnet
+plan_model: haiku
+build_model: sonnet
+review_mode: large
+review_agent: same
+review_model: sonnet
+review_max_turns: 10
+review_fix_rounds: 1
+autonomy: autonomous
+pause_mode: defer
+plan_max_specs: 25

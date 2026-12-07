@@ -1,0 +1,9 @@
+# Hosts the agent environment may reach. This file is a list for your firewall or proxy.
+# The folder cannot enforce it by itself. See sandbox/README.md.
+api.anthropic.com
+github.com
+pypi.org
+files.pythonhosted.org
+registry.npmjs.org
+pub.dev
+storage.googleapis.com

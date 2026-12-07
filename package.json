@@ -1,0 +1,21 @@
+{
+  "name": "aidlc-pipeline",
+  "version": "0.1.0",
+  "description": "Requirements in, reviewable branch out. A gated, token-budgeted autonomous coding pipeline for Claude Code, Codex and Antigravity.",
+  "keywords": ["ai", "coding-agent", "claude-code", "codex", "agent-skills", "ai-dlc", "autonomous", "spec-driven"],
+  "license": "MIT",
+  "author": "Ramanand R",
+  "repository": { "type": "git", "url": "git+https://github.com/RamAnand76/aidlc-pipeline.git" },
+  "bugs": { "url": "https://github.com/RamAnand76/aidlc-pipeline/issues" },
+  "homepage": "https://github.com/RamAnand76/aidlc-pipeline#readme",
+  "bin": { "aidlc": "bin/aidlc.js" },
+  "engines": { "node": ">=18" },
+  "files": [
+    "bin", "adapters", "sandbox", "bench", "docs", ".aidlc", ".agents", ".claude", ".codex",
+    "AGENTS.md", "CLAUDE.md", "SPEC.template.md", "REQUIREMENTS.template.md", "aidlc-state.md",
+    "run-aidlc.sh", "plan-project.sh", "queue.sh", "build-project.sh", "sync-skills.sh",
+    "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "CHANGELOG.md"
+  ],
+  "scripts": { "test": "bash tests/run.sh", "lint": "shellcheck -S warning *.sh adapters/*.sh .aidlc/*.sh .aidlc/gates/*.sh" },
+  "publishConfig": { "access": "public" }
+}
