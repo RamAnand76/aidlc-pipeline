@@ -26,6 +26,7 @@ adapter="$root/adapters/$AGENT.sh"
 [ -f "$adapter" ] || { echo "FAIL runner: no adapter for $AGENT"; exit 2; }
 [ -f "$SPEC_FILE" ] || { echo "FAIL runner: $SPEC_FILE not found (copy SPEC.template.md)"; exit 2; }
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "FAIL runner: not a git repo"; exit 2; }
+export SPEC_HASH="$(git hash-object "$SPEC_FILE")"   # lets diff-scope tell your spec from one the agent edited
 
 mkdir -p .aidlc/logs
 rm -f .aidlc/logs/review.md .aidlc/logs/gates.txt .aidlc/logs/review.json

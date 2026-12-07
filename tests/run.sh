@@ -37,6 +37,10 @@ spec bugfix small app.py "auth change";   MOCK_WRITE=app.py MOCK_CONTENT="$G" ex
 spec api large app.py;                    MOCK_QUESTIONS=1 MOCK_RESOLVE=0 expect "unresolved questions stop the run" 4 run
 spec api large app.py;                    MOCK_WRITE=app.py MOCK_CONTENT="$G" expect "large task plans then builds" 0 run
 
+reset; printf 'Type: bugfix\nSize: small\n\n## Goal\nx\n\n## Acceptance criteria\n- [ ] works\n\n## In scope\n- app.py\n' > SPEC.md
+MOCK_WRITE=app.py MOCK_CONTENT="$G" expect "uncommitted new SPEC.md is accepted" 0 run
+spec bugfix small app.py;                 MOCK_WRITE=SPEC.md MOCK_CONTENT=$'## In scope\n- **' expect "agent widening its own scope is blocked" 1 run
+
 # planner, queue, checkpoints, dependencies
 fresh; printf '# Requirements\nx\n' > REQUIREMENTS.md; git add -A; git commit -qm req
 export MOCK_WRITE=app.py MOCK_CONTENT="$G" MOCK_UNIQUE=1

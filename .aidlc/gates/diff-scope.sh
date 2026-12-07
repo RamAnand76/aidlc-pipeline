@@ -6,6 +6,8 @@ AIDLC_DIR="$(cd "$here/.." && pwd)"
 . "$AIDLC_DIR/lib.sh"
 
 spec="${SPEC_FILE:-SPEC.md}"
+# The scope is read from the spec, so a spec changed during the run could widen it.
+if [ -n "${SPEC_HASH:-}" ] && [ "$(git hash-object "$spec" 2>/dev/null)" != "$SPEC_HASH" ]; then echo "FAIL diff-scope: $spec was changed during the run"; exit 1; fi
 [ -f "$spec" ] || { echo "SKIP diff-scope (no SPEC.md)"; exit 0; }
 mapfile -t scope < <(spec_scope "$spec")
 [ "${#scope[@]}" -eq 0 ] && { echo "FAIL diff-scope: SPEC has no In scope paths"; exit 1; }
@@ -15,6 +17,7 @@ bad=()
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   [[ "$f" =~ $always ]] && continue
+  [[ -n "${SPEC_HASH:-}" && "$f" -ef "$spec" ]] && continue   # your own uncommitted spec (unchanged, checked above)
   ok=0
   for p in "${scope[@]}"; do
     p="${p%/}"

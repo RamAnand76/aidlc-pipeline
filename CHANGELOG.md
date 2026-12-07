@@ -5,6 +5,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Changed
 - Lint, type, test and smoke checks auto-detect Python, Flutter, Node.js, React and Next.js projects.
 
+### Fixed
+- A new or edited, uncommitted `SPEC.md` no longer fails the scope check.
+- An agent can no longer widen its own scope by editing the spec during a run.
+
 ## [0.1.0] - 2026-12-07
 ### Added
 - Single-task runner with deterministic gates (scope, secrets, dependencies, lint, types, tests, smoke).
